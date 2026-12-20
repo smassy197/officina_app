@@ -6,105 +6,273 @@
 <title>Officina delle app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --bg: #eef1f0;
-    --ink: #17232b;
-    --muted: #55656b;
-    --petrol: #1f5c6b;
-    --yellow: #f2b705;
-    --line: #c9d2d2;
-    --panel: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 {
-    font-size: clamp(2.4rem, 9vw, 4.2rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin: 0 0 14px;
-  }
-  .autore { font-weight: 600; color: var(--petrol); margin: 0 0 22px; }
-  .sub { color: var(--muted); max-width: 46ch; margin: 0 0 40px; }
-  .bar { height: 6px; width: 96px; background: var(--yellow); margin-bottom: 28px; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px 24px;
-    align-items: center;
-    padding: 22px 0 22px 18px;
-    border-bottom: 1px solid var(--line);
-    border-left: 6px solid var(--petrol);
-    background: var(--panel);
-    margin-bottom: 10px;
-  }
-  li h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 2px; }
-  li p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 46ch; }
-  .actions { display: flex; gap: 10px; padding-right: 18px; }
-  a.btn {
-    display: inline-block;
-    padding: 10px 18px;
-    border-radius: 4px;
-    font-weight: 600;
-    text-decoration: none;
-    border: 2px solid var(--ink);
-    color: var(--ink);
-    background: transparent;
-    white-space: nowrap;
-  }
-  a.btn.main { background: var(--ink); color: #fff; }
-  a.btn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-  a.btn:focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
-  span.btn-off {
-    padding: 10px 18px;
-    border: 2px dashed var(--line);
-    border-radius: 4px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  footer {
-    margin-top: 36px;
-    color: var(--muted);
-    font-size: 0.85rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .admin-link {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.82rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-  }
-  .admin-link:hover {
-    color: var(--petrol);
-    border-color: var(--petrol);
-  }
-  @media (max-width: 560px) {
-    li { grid-template-columns: 1fr; }
-    .actions { padding-right: 18px; flex-wrap: wrap; }
-  }
+:root {
+  --bg: #eef1f0;
+  --ink: #17232b;
+  --muted: #55656b;
+  --petrol: #1f5c6b;
+  --yellow: #f2b705;
+  --line: #c9d2d2;
+  --panel: #ffffff;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 9vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.autore {
+  font-weight: 600;
+  color: var(--petrol);
+  margin: 0 0 22px;
+}
+
+.sub {
+  color: var(--muted);
+  max-width: 46ch;
+  margin: 0 0 40px;
+}
+
+.bar {
+  height: 6px;
+  width: 96px;
+  background: var(--yellow);
+  margin-bottom: 28px;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 22px 0 22px 18px;
+  border-bottom: 1px solid var(--line);
+  border-left: 6px solid var(--petrol);
+  background: var(--panel);
+  margin-bottom: 10px;
+}
+
+li h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 2px;
+}
+
+li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  padding-right: 18px;
+  flex-wrap: wrap;
+}
+
+a.btn, button.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+a.btn.main {
+  background: var(--ink);
+  color: #fff;
+}
+
+button.btn.request {
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+a.btn:hover, button.btn:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+a.btn:focus-visible, button.btn:focus-visible {
+  outline: 3px solid var(--petrol);
+  outline-offset: 2px;
+}
+
+footer {
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.admin-link:hover {
+  color: var(--petrol);
+  border-color: var(--petrol);
+}
+
+/* MODALE */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 28, 34, 0.72);
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.2);
+}
+
+.modal-content h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.modal-content .intro {
+  color: var(--muted);
+  margin: 0 0 22px;
+  font-size: .94rem;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: .9rem;
+  margin-bottom: 6px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+.field input:focus, .field select:focus {
+  outline: 2px solid var(--petrol);
+  border-color: var(--petrol);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+button.submit {
+  background: var(--petrol);
+  color: white;
+  border-color: var(--petrol);
+}
+
+button.cancel {
+  background: white;
+}
+
+#messaggio {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  background: #eef1f0;
+  border-left: 4px solid var(--petrol);
+  font-size: .9rem;
+}
+
+@media (max-width: 560px) {
+  li { grid-template-columns: 1fr; }
+  .actions { padding-right: 18px; }
+  .modal-content { padding: 22px; }
+}
 </style>
 </head>
+
 <body>
+
 <main class="wrap">
   <div class="bar"></div>
+
   <h1>Officina delle app</h1>
   <p class="autore">di Massimiliano Scarzella</p>
-  <p class="sub">Le mie app in un unico posto: apri quella che ti serve oppure prendi il codice per riusarlo.</p>
+  <p class="sub">
+    Le mie app in un unico posto: apri quella che ti serve
+    oppure richiedi il codice per riutilizzarla.
+  </p>
+
   <ul id="elenco"></ul>
+
   <footer>
     <span>© 2027 Massimiliano Scarzella. Tutti i diritti riservati.</span>
     <a class="admin-link"
@@ -115,67 +283,163 @@
   </footer>
 </main>
 
+<!-- MODULO RICHIESTA CODICE -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>Richiedi il codice</h2>
+    <p class="intro">
+      Compila i dati per richiedere l'accesso al codice sorgente
+      dell'applicazione.
+    </p>
+
+    <form id="formRichiesta"
+      action="https://script.google.com/macros/s/AKfycby-rKOFC3LQnLzww8A-OAgCWJ3skTIaq7S6yy5yoOOR14rdEuJl8ZaTr4cGrhDgjoKC6Q/exec"
+      method="POST"
+      target="rispostaRichiesta">
+
+      <div class="field">
+        <label for="nome">Nome e cognome</label>
+        <input type="text" id="nome" name="nome"
+          maxlength="100" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Indirizzo email</label>
+        <input type="email" id="email" name="email"
+          maxlength="254" required>
+      </div>
+
+      <div class="field">
+        <label for="github">Username GitHub</label>
+        <input type="text" id="github" name="github"
+          maxlength="39" pattern="[a-zA-Z0-9-]{1,39}"
+          placeholder="es. mario-rossi" required>
+      </div>
+
+      <div class="field">
+        <label for="app">Applicazione richiesta</label>
+        <select id="app" name="app" required>
+          <option value="">Seleziona un'applicazione</option>
+          <option value="Dashboard scuola">Dashboard scuola</option>
+          <option value="Laboratorio di scienze in 3D">Laboratorio di scienze in 3D</option>
+          <option value="Explore">Explore</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn cancel" id="chiudi">
+          Annulla
+        </button>
+        <button type="submit" class="btn submit" id="invia">
+          Invia richiesta
+        </button>
+      </div>
+    </form>
+
+    <div id="messaggio" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- IFRAME NASCOSTO PER L'INVIO CROSS-ORIGIN -->
+<iframe name="rispostaRichiesta" id="rispostaRichiesta"
+  title="Risposta invio richiesta" style="display:none"></iframe>
+
 <script>
-  const APP = [
-    {
-      nome: "Dashboard scuola",
-      descrizione: "Scadenze e modulistica della scuola, da consultare e aggiornare.",
-      apri: "https://secondaria.github.io/lipunti/",
-      codice: "https://github.com/smassy197/dashboard_config"
-    },
-    {
-      nome: "Laboratorio di scienze in 3D",
-      descrizione: "Esperienze di scienze in 3D da vivere con i visori VR.",
-      apri: "https://smassy197.github.io/vr_molecola/",
-      codice: "https://github.com/smassy197/vr_molecola"
-    },
-    {
-      nome: "Explore",
-      descrizione: "Attività e lezioni per gli studenti. La prima apertura può richiedere qualche secondo.",
-      apri: "https://explore-dvyntg.fly.dev/",
-      codice: "https://github.com/smassy197/Explore"
-    }
-  ];
+const URL_ADMIN =
+  "https://script.google.com/macros/s/AKfycby-rKOFC3LQnLzww8A-OAgCWJ3skTIaq7S6yy5yoOOR14rdEuJl8ZaTr4cGrhDgjoKC6Q/exec?admin=1";
 
-  const elenco = document.getElementById("elenco");
-  APP.forEach(function (app) {
-    const li = document.createElement("li");
-    const testo = document.createElement("div");
-    const h2 = document.createElement("h2");
-    h2.textContent = app.nome;
-    const p = document.createElement("p");
-    p.textContent = app.descrizione;
-    testo.appendChild(h2);
-    testo.appendChild(p);
+const APP = [
+  {
+    nome: "Dashboard scuola",
+    descrizione: "Scadenze e modulistica della scuola, da consultare e aggiornare.",
+    apri: "https://secondaria.github.io/lipunti/"
+  },
+  {
+    nome: "Laboratorio di scienze in 3D",
+    descrizione: "Esperienze di scienze in 3D da vivere con i visori VR.",
+    apri: "https://smassy197.github.io/vr_molecola/"
+  },
+  {
+    nome: "Explore",
+    descrizione: "Attività e lezioni per gli studenti. La prima apertura può richiedere qualche secondo.",
+    apri: "https://explore-dvyntg.fly.dev/"
+  }
+];
 
-    const azioni = document.createElement("div");
-    azioni.className = "actions";
+const elenco = document.getElementById("elenco");
+const modal = document.getElementById("modal");
+const form = document.getElementById("formRichiesta");
+const iframe = document.getElementById("rispostaRichiesta");
+const messaggio = document.getElementById("messaggio");
 
-    const apri = document.createElement("a");
-    apri.className = "btn main";
-    apri.href = app.apri;
-    apri.textContent = "Apri";
-    apri.target = "_blank";
-    apri.rel = "noopener noreferrer";
-    azioni.appendChild(apri);
+APP.forEach(function(app) {
+  const li = document.createElement("li");
 
-    if (app.codice) {
-      const cod = document.createElement("a");
-      cod.className = "btn";
-      cod.href = app.codice;
-      cod.textContent = "Codice";
-      azioni.appendChild(cod);
-    } else {
-      const off = document.createElement("span");
-      off.className = "btn-off";
-      off.textContent = "Codice in arrivo";
-      azioni.appendChild(off);
-    }
+  const testo = document.createElement("div");
+  const h2 = document.createElement("h2");
+  h2.textContent = app.nome;
 
-    li.appendChild(testo);
-    li.appendChild(azioni);
-    elenco.appendChild(li);
+  const p = document.createElement("p");
+  p.textContent = app.descrizione;
+
+  testo.appendChild(h2);
+  testo.appendChild(p);
+
+  const azioni = document.createElement("div");
+  azioni.className = "actions";
+
+  const apri = document.createElement("a");
+  apri.className = "btn main";
+  apri.href = app.apri;
+  apri.target = "_blank";
+  apri.rel = "noopener noreferrer";
+  apri.textContent = "Apri";
+
+  const richiedi = document.createElement("button");
+  richiedi.type = "button";
+  richiedi.className = "btn request";
+  richiedi.textContent = "Richiedi codice";
+  richiedi.addEventListener("click", function() {
+    document.getElementById("app").value = app.nome;
+    messaggio.style.display = "none";
+    modal.classList.add("open");
   });
+
+  azioni.appendChild(apri);
+  azioni.appendChild(richiedi);
+
+  li.appendChild(testo);
+  li.appendChild(azioni);
+  elenco.appendChild(li);
+});
+
+document.getElementById("chiudi").addEventListener("click", function() {
+  modal.classList.remove("open");
+});
+
+modal.addEventListener("click", function(e) {
+  if (e.target === modal) modal.classList.remove("open");
+});
+
+let invioInCorso = false;
+
+form.addEventListener("submit", function() {
+  invioInCorso = true;
+  messaggio.style.display = "block";
+  messaggio.textContent = "Invio della richiesta in corso...";
+  document.getElementById("invia").disabled = true;
+});
+
+iframe.addEventListener("load", function() {
+  if (!invioInCorso) return;
+
+  invioInCorso = false;
+  messaggio.textContent =
+    "Invio completato. La richiesta è stata trasmessa. Riceverai una risposta dopo la verifica.";
+  document.getElementById("invia").disabled = false;
+  form.reset();
+});
+
 </script>
 </body>
 </html>
