@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Officina delle app</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 
@@ -17,6 +18,7 @@
   --line: #c9d2d2;
   --panel: #ffffff;
 }
+
 * { box-sizing: border-box; }
 
 body {
@@ -116,7 +118,7 @@ a.btn, button.btn {
 
 a.btn.main {
   background: var(--ink);
-  color: #fff;
+  color: white;
 }
 
 button.btn.request {
@@ -159,7 +161,8 @@ footer {
   border-color: var(--petrol);
 }
 
-/* MODALE */
+/* FINESTRA RICHIESTA */
+
 .modal {
   display: none;
   position: fixed;
@@ -213,7 +216,7 @@ footer {
   border: 1px solid var(--line);
   border-radius: 4px;
   font: inherit;
-  background: #fff;
+  background: white;
   color: var(--ink);
 }
 
@@ -262,10 +265,12 @@ button.cancel {
 <body>
 
 <main class="wrap">
+
   <div class="bar"></div>
 
   <h1>Officina delle app</h1>
   <p class="autore">di Massimiliano Scarzella</p>
+
   <p class="sub">
     Le mie app in un unico posto: apri quella che ti serve
     oppure richiedi il codice per riutilizzarla.
@@ -275,21 +280,28 @@ button.cancel {
 
   <footer>
     <span>© 2027 Massimiliano Scarzella. Tutti i diritti riservati.</span>
+
     <a class="admin-link"
        href="https://script.google.com/macros/s/AKfycby-rKOFC3LQnLzww8A-OAgCWJ3skTIaq7S6yy5yoOOR14rdEuJl8ZaTr4cGrhDgjoKC6Q/exec?admin=1"
        target="_blank" rel="noopener noreferrer">
        Area amministrazione
     </a>
   </footer>
+
 </main>
 
 <!-- MODULO RICHIESTA CODICE -->
+
 <div class="modal" id="modal">
+
   <div class="modal-content">
+
     <h2>Richiedi il codice</h2>
+
     <p class="intro">
-      Compila i dati per richiedere l'accesso al codice sorgente
-      dell'applicazione.
+      Compila i dati per richiedere il codice sorgente
+      dell'applicazione. La richiesta sarà sottoposta
+      ad approvazione.
     </p>
 
     <form id="formRichiesta"
@@ -310,13 +322,6 @@ button.cancel {
       </div>
 
       <div class="field">
-        <label for="github">Username GitHub</label>
-        <input type="text" id="github" name="github"
-          maxlength="39" pattern="[a-zA-Z0-9-]{1,39}"
-          placeholder="es. mario-rossi" required>
-      </div>
-
-      <div class="field">
         <label for="app">Applicazione richiesta</label>
         <select id="app" name="app" required>
           <option value="">Seleziona un'applicazione</option>
@@ -330,23 +335,25 @@ button.cancel {
         <button type="button" class="btn cancel" id="chiudi">
           Annulla
         </button>
+
         <button type="submit" class="btn submit" id="invia">
           Invia richiesta
         </button>
       </div>
+
     </form>
 
     <div id="messaggio" role="status" aria-live="polite"></div>
+
   </div>
 </div>
 
-<!-- IFRAME NASCOSTO PER L'INVIO CROSS-ORIGIN -->
-<iframe name="rispostaRichiesta" id="rispostaRichiesta"
-  title="Risposta invio richiesta" style="display:none"></iframe>
+<iframe name="rispostaRichiesta"
+  id="rispostaRichiesta"
+  title="Risposta invio richiesta"
+  style="display:none"></iframe>
 
 <script>
-const URL_ADMIN =
-  "https://script.google.com/macros/s/AKfycby-rKOFC3LQnLzww8A-OAgCWJ3skTIaq7S6yy5yoOOR14rdEuJl8ZaTr4cGrhDgjoKC6Q/exec?admin=1";
 
 const APP = [
   {
@@ -372,10 +379,16 @@ const form = document.getElementById("formRichiesta");
 const iframe = document.getElementById("rispostaRichiesta");
 const messaggio = document.getElementById("messaggio");
 
+let invioInCorso = false;
+
+/* CREAZIONE APPLICAZIONI */
+
 APP.forEach(function(app) {
+
   const li = document.createElement("li");
 
   const testo = document.createElement("div");
+
   const h2 = document.createElement("h2");
   h2.textContent = app.nome;
 
@@ -399,9 +412,13 @@ APP.forEach(function(app) {
   richiedi.type = "button";
   richiedi.className = "btn request";
   richiedi.textContent = "Richiedi codice";
+
   richiedi.addEventListener("click", function() {
+
     document.getElementById("app").value = app.nome;
+
     messaggio.style.display = "none";
+
     modal.classList.add("open");
   });
 
@@ -410,36 +427,54 @@ APP.forEach(function(app) {
 
   li.appendChild(testo);
   li.appendChild(azioni);
+
   elenco.appendChild(li);
+
 });
+
+/* CHIUSURA MODULO */
 
 document.getElementById("chiudi").addEventListener("click", function() {
   modal.classList.remove("open");
 });
 
 modal.addEventListener("click", function(e) {
-  if (e.target === modal) modal.classList.remove("open");
+  if (e.target === modal) {
+    modal.classList.remove("open");
+  }
 });
 
-let invioInCorso = false;
+/* INVIO RICHIESTA */
 
 form.addEventListener("submit", function() {
+
   invioInCorso = true;
+
   messaggio.style.display = "block";
   messaggio.textContent = "Invio della richiesta in corso...";
+
   document.getElementById("invia").disabled = true;
+
 });
 
+/* RISPOSTA DEL SERVER */
+
 iframe.addEventListener("load", function() {
+
   if (!invioInCorso) return;
 
   invioInCorso = false;
+
   messaggio.textContent =
-    "Invio completato. La richiesta è stata trasmessa. Riceverai una risposta dopo la verifica.";
+    "Richiesta trasmessa. Riceverai una comunicazione via email dopo la verifica.";
+
   document.getElementById("invia").disabled = false;
+
   form.reset();
+
 });
 
 </script>
+
 </body>
 </html>
