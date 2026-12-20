@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina delle app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f0;
+    --ink: #17232b;
+    --muted: #55656b;
+    --petrol: #1f5c6b;
+    --yellow: #f2b705;
+    --line: #c9d2d2;
+    --panel: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 {
+    font-size: clamp(2.4rem, 9vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+  }
+  .autore { font-weight: 600; color: var(--petrol); margin: 0 0 22px; }
+  .sub { color: var(--muted); max-width: 46ch; margin: 0 0 40px; }
+  .bar { height: 6px; width: 96px; background: var(--yellow); margin-bottom: 28px; }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 22px 0 22px 18px;
+    border-bottom: 1px solid var(--line);
+    border-left: 6px solid var(--petrol);
+    background: var(--panel);
+    margin-bottom: 10px;
+  }
+  li h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 2px; }
+  li p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 46ch; }
+  .actions { display: flex; gap: 10px; padding-right: 18px; }
+  a.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    white-space: nowrap;
+  }
+  a.btn.main { background: var(--ink); color: #fff; }
+  a.btn:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  a.btn:focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
+  span.btn-off {
+    padding: 10px 18px;
+    border: 2px dashed var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  footer { margin-top: 36px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 560px) {
+    li { grid-template-columns: 1fr; }
+    .actions { padding-right: 18px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"></div>
+  <h1>Officina delle app</h1>
+  <p class="autore">di Massimiliano Scarzella</p>
+  <p class="sub">Le mie app in un unico posto: apri quella che ti serve oppure prendi il codice per riusarlo.</p>
+  <ul id="elenco"></ul>
+  <footer>© 2027 Massimiliano Scarzella. Tutti i diritti riservati.</footer>
+</main>
+
+<script>
+  // Per aggiungere un'app: copia una voce, cambia i campi.
+  // Se il codice non c'è ancora, lascia codice: "".
+  const APP = [
+    {
+      nome: "Dashboard scuola",
+      descrizione: "Scadenze e modulistica della scuola, da consultare e aggiornare.",
+      apri: "https://scondaria.github.io/lipunti/",
+      codice: ""
+    },
+    {
+      nome: "Laboratorio di scienze in 3D",
+      descrizione: "Esperienze di scienze in 3D da vivere con i visori VR.",
+      apri: "https://smassy197.github.io/vr_molecola/",
+      codice: "https://github.com/smassy197/vr_molecola"
+    },
+    {
+      nome: "Explore",
+      descrizione: "Attività e lezioni per gli studenti. La prima apertura può richiedere qualche secondo.",
+      apri: "https://explore-dvyntg.fly.dev/",
+      codice: "https://github.com/smassy197/Explore"
+    }
+  ];
+
+  const elenco = document.getElementById("elenco");
+  APP.forEach(function (app) {
+    const li = document.createElement("li");
+
+    const testo = document.createElement("div");
+    const h2 = document.createElement("h2");
+    h2.textContent = app.nome;
+    const p = document.createElement("p");
+    p.textContent = app.descrizione;
+    testo.appendChild(h2);
+    testo.appendChild(p);
+
+    const azioni = document.createElement("div");
+    azioni.className = "actions";
+
+    const apri = document.createElement("a");
+    apri.className = "btn main";
+    apri.href = app.apri;
+    apri.textContent = "Apri";
+    azioni.appendChild(apri);
+
+    if (app.codice) {
+      const cod = document.createElement("a");
+      cod.className = "btn";
+      cod.href = app.codice;
+      cod.textContent = "Codice";
+      azioni.appendChild(cod);
+    } else {
+      const off = document.createElement("span");
+      off.className = "btn-off";
+      off.textContent = "Codice in arrivo";
+      azioni.appendChild(off);
+    }
+
+    li.appendChild(testo);
+    li.appendChild(azioni);
+    elenco.appendChild(li);
+  });
+</script>
+</body>
+</html>
